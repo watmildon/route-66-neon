@@ -9,9 +9,6 @@ export function splitValues(value) {
     .filter(Boolean);
 }
 
-/** advertising=* values that count. A neon roof sign is sometimes tagged billboard. */
-export const SIGN_TYPES = ["sign", "billboard"];
-
 /**
  * Lifecycle stages the map shows, least to most decayed
  * (https://wiki.openstreetmap.org/wiki/Lifecycle_prefix). A stage applies as a
@@ -26,22 +23,19 @@ const PREFIXES = ["", "disused:", "abandoned:"];
 export const LIFECYCLE_KEYS = (key) => PREFIXES.map((p) => p + key);
 
 /**
- * The project's tagging: advertising=sign (or billboard) that is lit from
- * within, i.e. luminous=yes or neon, or light:method=neon. light:method=neon
- * is the preferred tag because it tells neon apart from other luminous signs;
- * it counts on its own. Any other light:method (LED, fluorescent, electric …)
- * is the mapper saying it isn't neon, so it rules the sign out even with
- * luminous=yes. Multi-valued tags ("sign;letter_board") are fine, and values
- * are compared case-insensitively.
+ * The project's tagging: light:method=neon, on whatever carries the neon. That
+ * is usually advertising=sign, but a neon artwork (tourism=artwork), a welcome
+ * arch and the like count just the same. luminous=yes alone doesn't: plenty of
+ * luminous signs are backlit boxes or LED. Multi-valued tags ("neon;LED") are
+ * fine, and values are compared case-insensitively.
  *
- * Each of those keys may carry a disused: or abandoned: prefix. The sign's
- * stage is the worst one on any of them, so advertising=sign with
- * abandoned:light:method=neon is an abandoned neon sign. The older
- * disused=yes / abandoned=yes on the sign count too.
+ * light:method, advertising and luminous may each carry a disused: or
+ * abandoned: prefix. The sign's stage is the worst one on any of them, so
+ * advertising=sign with abandoned:light:method=neon is an abandoned neon sign.
+ * The older disused=yes / abandoned=yes on the sign count too.
  *
- * animated=* other than "no" (screen, digital_display, scrolling …) marks a
- * digital billboard or similar, so it's left out unless light:method=neon says
- * otherwise (some classic neon signs have chasing or sequenced tubes).
+ * A sign whose only advertising tag has a later prefix (demolished:advertising
+ * …) is gone, even if light:method=neon was left behind.
  *
  * Returns "active", "disused" or "abandoned", or null if it isn't a neon sign.
  */
@@ -50,13 +44,11 @@ export function signLifecycle(tags = {}) {
   // The worst stage at which `key` has a matching value, or -1 if none.
   const stage = (key, ok) => PREFIXES.reduce((worst, p, i) => (values(p + key).some(ok) ? i : worst), -1);
 
-  const advertising = stage("advertising", (v) => SIGN_TYPES.includes(v));
-  if (advertising < 0) return null;
   const neon = stage("light:method", (v) => v === "neon");
-  const luminous = stage("luminous", (v) => v === "yes" || v === "neon");
-  if (neon < 0 && LIFECYCLE_KEYS("light:method").some((k) => values(k).length)) return null;
-  if (neon < 0 && values("animated").some((v) => v !== "no")) return null;
-  if (neon < 0 && luminous < 0) return null;
+  if (neon < 0) return null;
+  const advertising = stage("advertising", () => true);
+  if (advertising < 0 && Object.keys(tags).some((k) => k.endsWith(":advertising"))) return null;
+  const luminous = stage("luminous", (v) => v !== "no");
 
   const yes = (key) => values(key).includes("yes");
   const bare = yes("abandoned") ? 2 : yes("disused") ? 1 : 0;

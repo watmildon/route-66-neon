@@ -2,14 +2,14 @@
 //
 //   node scripts/fetch-signs.mjs
 //
-// 1. Ask Postpass for lit signs and billboards inside the route's bounding box
-//    (falls back to Overpass if Postpass is down or stale).
-// 2. Keep advertising=sign or billboard + luminous=yes/neon or
-//    light:method=neon, any of them possibly with a disused: or abandoned:
-//    prefix (see signLifecycle in js/signs.js).
+// 1. Ask Postpass for everything tagged light:method=neon inside the route's
+//    bounding box (falls back to Overpass if Postpass is down or stale).
+// 2. Keep light:method=neon, possibly with a disused: or abandoned: prefix
+//    (see signLifecycle in js/signs.js). It's usually on an advertising=sign,
+//    but neon artworks and the like count too.
 // 3. Keep only signs within NEON_BUFFER_M metres of the route lines in
-//    data/route66.geojson and data/alignments.geojson — plenty of luminous=yes signs elsewhere are plain
-//    backlit boxes, not part of this project.
+//    data/route66.geojson and data/alignments.geojson — this is a map of
+//    Route 66, not of every neon sign in the eight states.
 // 4. Add what the viewer shows alongside each sign: Mapillary photo positions,
 //    Wikipedia/Wikidata links, and historical photos matched on Yesterdays.
 //
@@ -28,7 +28,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { imageSources } from "../js/images.js";
-import { isNeonSign, LIFECYCLE_KEYS, SIGN_TYPES } from "../js/signs.js";
+import { isNeonSign, LIFECYCLE_KEYS } from "../js/signs.js";
 import { linesBounds, M_PER_DEG, round, SegmentIndex } from "./lib/geo.mjs";
 import { refreshFlickr } from "./lib/flickr.mjs";
 import { distanceKm, IssueLog, MAX_KM, writeIssues } from "./lib/issues.mjs";
@@ -65,30 +65,23 @@ function paddedBbox(lines) {
   return [w - pad * 1.4, s - pad, e + pad * 1.4, n + pad].map((v) => round(v, 4));
 }
 
-// Each key with its lifecycle-prefixed forms (disused:luminous …).
-const LIGHT_KEYS = [...LIFECYCLE_KEYS("luminous"), ...LIFECYCLE_KEYS("light:method")];
-const ADVERTISING_KEYS = LIFECYCLE_KEYS("advertising");
+// light:method with its lifecycle-prefixed forms (disused:light:method …).
+const NEON_KEYS = LIFECYCLE_KEYS("light:method");
 
 async function fromPostpass([w, s, e, n]) {
-  // Broad on purpose (any sign or billboard with luminous or light:method);
-  // the exact tag test happens in isNeonSign so Postpass and Overpass agree.
-  const adv = ADVERTISING_KEYS.flatMap((k) => SIGN_TYPES.map((t) => `tags->>'${k}' ILIKE '%${t}%'`)).join(" OR ");
+  // Loose on purpose (any value containing "neon"); the exact tag test
+  // happens in isNeonSign so Postpass and Overpass agree.
   const sql = `
 SELECT osm_type, osm_id, tags, ST_PointOnSurface(geom) AS geom
 FROM postpass_pointlinepolygon
 WHERE geom && ST_MakeEnvelope(${w}, ${s}, ${e}, ${n}, 4326)
-  AND (${LIGHT_KEYS.map((k) => `tags ? '${k}'`).join(" OR ")})
-  AND (${adv})`;
+  AND (${NEON_KEYS.map((k) => `tags->>'${k}' ILIKE '%neon%'`).join(" OR ")})`;
   return postpassQuery(sql);
 }
 
 async function fromOverpass([w, s, e, n]) {
-  const types = `"(^|;) *(${SIGN_TYPES.join("|")}) *(;|$)",i`;
-  // One statement per key pair: plain key filters use Overpass's index, which a
-  // key regex wouldn't.
-  const statements = ADVERTISING_KEYS.flatMap((a) =>
-    LIGHT_KEYS.map((l) => `  nwr["${a}"~${types}]["${l}"](${s},${w},${n},${e});`)
-  );
+  const neon = `"(^|;) *neon *(;|$)",i`;
+  const statements = NEON_KEYS.map((k) => `  nwr["${k}"~${neon}](${s},${w},${n},${e});`);
   const ql = `[out:json][timeout:180];
 (
 ${statements.join("\n")}
@@ -428,7 +421,7 @@ async function main() {
     result = await fromOverpass(bbox);
     source = "overpass";
   }
-  console.log(`${source}: ${result.elements.length} candidate lit signs in the bounding box.`);
+  console.log(`${source}: ${result.elements.length} light:method=neon candidates in the bounding box.`);
 
   const byKey = new Map();
   let offRoute = 0;
