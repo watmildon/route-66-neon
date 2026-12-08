@@ -4,9 +4,8 @@ A [MapLibre GL](https://maplibre.org/) map of the neon signs along Historic
 Route 66, built from OpenStreetMap data mapped during the OSM US
 [#mapping-route-66-neon](https://tasks.openstreetmap.us/projects/1352) event.
 
-- Every sign tagged `advertising=sign` (or `billboard`) that is lit from
-  within, i.e. `luminous=yes`, `luminous=neon` or `light:method=neon`, within
-  400 m of the
+- Everything tagged `light:method=neon` (usually an `advertising=sign`, but
+  neon artworks and the like count too) within 400 m of the
   Historic Route 66 alignment shows as a glowing dot, coloured by `colour=*`
   when it's set. Disused signs lose the glow and abandoned ones show as a
   ring (see the lifecycle table under [Data pipeline](#data-pipeline)).
@@ -184,21 +183,16 @@ run makes a few dozen Yesterdays requests, spaced a second apart, plus a
 Wikidata lookup for the subjects whose names match a sign.
 Every sign's "Open in" row also links to Yesterdays' map at that spot.
 
-The 400 m corridor matters because outside Route 66 many `luminous=yes`
-signs are ordinary backlit boxes, not neon.
-
-When tagging, prefer `light:method=neon` (with `luminous=yes`): it tells
-neon apart from other signs that are lit from within. The map accepts
-`luminous=yes` alone too, so older tagging still shows. A sign that's lit
-but isn't neon gets `luminous=yes` plus its actual `light:method` (`LED`,
-`fluorescent`, or `electric` when the technology is unknown); any
-`light:method` without `neon` keeps the sign off the map. Anything with
-`animated=*` other than `no` (`screen`, `digital_display` …) is treated as a
-digital display and left out, unless it's tagged `light:method=neon`.
+The tag that puts something on the map is `light:method=neon`. It's usually
+on an `advertising=sign` (with `luminous=yes`), but `advertising=*` isn't
+required: a neon artwork (`tourism=artwork`) or welcome arch counts just the
+same. `luminous=yes` alone doesn't, because plenty of luminous signs are
+backlit boxes or LED; those get their actual `light:method` (`LED`,
+`fluorescent`, or `electric` when the technology is unknown).
 
 Signs in disrepair use OSM's
 [lifecycle prefixes](https://wiki.openstreetmap.org/wiki/Lifecycle_prefix) on
-those same keys, and the map shows the stage:
+`light:method`, `advertising` or `luminous`, and the map shows the stage:
 
 | Tagging | Example | On the map |
 |---|---|---|
@@ -208,7 +202,9 @@ those same keys, and the map shows the stage:
 
 The worst stage on any of the three keys wins, and the older `disused=yes` /
 `abandoned=yes` on the sign count too. Later stages (`demolished:`,
-`removed:`, `was:` …) mean the sign is gone, so it drops off the map.
+`removed:`, `was:` …) mean the sign is gone, so it drops off the map: that's
+`demolished:light:method=neon`, or `demolished:advertising=sign` with no live
+`advertising` tag beside it.`removed:`, `was:` …) mean the sign is gone, so it drops off the map.
 
 ### Settings
 
