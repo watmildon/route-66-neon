@@ -5,7 +5,7 @@ Each one says what the map does about it until it's fixed in OSM. This file
 is rewritten by every run of `scripts/fetch-signs.mjs`, so fixed issues drop
 off on their own.
 
-6 issues:
+8 issues:
 
 | Sign | Kind | Problem |
 |---|---|---|
@@ -15,3 +15,5 @@ off on their own.
 | [LEXINGTON HOTEL](https://www.openstreetmap.org/node/14428068246) `node/14428068246` | Mapillary photo not near the sign | Mapillary photo [28373895642275097](https://www.mapillary.com/app/?pKey=28373895642275097&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
 | [LEXINGTON HOTEL \| NO VACANCY](https://www.openstreetmap.org/node/14428068247) `node/14428068247` | Mapillary photo not near the sign | Mapillary photo [28373895642275097](https://www.mapillary.com/app/?pKey=28373895642275097&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
 | [ZUNI TRADERS](https://www.openstreetmap.org/node/14434131240) `node/14434131240` | Mapillary photo not near the sign | Mapillary photo [28432751636383288](https://www.mapillary.com/app/?pKey=28432751636383288&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
+| [Restaurant](https://www.openstreetmap.org/node/14474320371) `node/14474320371` | Mapillary photo not near the sign | Mapillary photo [28389693333990928](https://www.mapillary.com/app/?pKey=28389693333990928&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
+| [Restaurant](https://www.openstreetmap.org/node/14474320372) `node/14474320372` | Mapillary photo not near the sign | Mapillary photo [28389693333990928](https://www.mapillary.com/app/?pKey=28389693333990928&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
