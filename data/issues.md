@@ -5,7 +5,7 @@ Each one says what the map does about it until it's fixed in OSM. This file
 is rewritten by every run of `scripts/fetch-signs.mjs`, so fixed issues drop
 off on their own.
 
-9 issues:
+10 issues:
 
 | Sign | Kind | Problem |
 |---|---|---|
@@ -18,3 +18,4 @@ off on their own.
 | [Restaurant](https://www.openstreetmap.org/node/14474320371) `node/14474320371` | Mapillary photo not near the sign | Mapillary photo [28389693333990928](https://www.mapillary.com/app/?pKey=28389693333990928&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
 | [Restaurant](https://www.openstreetmap.org/node/14474320372) `node/14474320372` | Mapillary photo not near the sign | Mapillary photo [28389693333990928](https://www.mapillary.com/app/?pKey=28389693333990928&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
 | [The Pasada MOTEL](https://www.openstreetmap.org/node/14483007523) `node/14483007523` | Mapillary photo not near the sign | Mapillary photo [27879392491738766](https://www.mapillary.com/app/?pKey=27879392491738766&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
+| [Neon sign](https://www.openstreetmap.org/node/14488344720) `node/14488344720` | Mapillary photo not near the sign | Mapillary photo [27913221534976433](https://www.mapillary.com/app/?pKey=27913221534976433&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
