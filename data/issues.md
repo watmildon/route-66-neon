@@ -5,10 +5,11 @@ Each one says what the map does about it until it's fixed in OSM. This file
 is rewritten by every run of `scripts/fetch-signs.mjs`, so fixed issues drop
 off on their own.
 
-10 issues:
+12 issues:
 
 | Sign | Kind | Problem |
 |---|---|---|
+| [PALACE](https://www.openstreetmap.org/node/4271720408) `node/4271720408` | Mapillary photo not near the sign | Mapillary photo [28700210772901953](https://www.mapillary.com/app/?pKey=28700210772901953&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
 | [The Al-Pac Motel No Vacancy](https://www.openstreetmap.org/node/14382412200) `node/14382412200` | Mapillary photo not near the sign | Mapillary photo [39503586129289071](https://www.mapillary.com/app/?pKey=39503586129289071&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
 | [CHARM OF YESTERDAY ... CONVENIENCE OF TOMORROW](https://www.openstreetmap.org/node/14403431100) `node/14403431100` | Mapillary photo far away | Mapillary photo [1589365052602726](https://www.mapillary.com/app/?pKey=1589365052602726&focus=photo) was taken 1159 km from the sign. It still shows, but the viewer isn't turned toward the sign. Wrong photo id, or the sign is in the wrong place? |
 | [MOTEL \| HENNING \| FREE TV](https://www.openstreetmap.org/node/14410949110) `node/14410949110` | Mapillary photo not near the sign | Mapillary photo [28298249769864049](https://www.mapillary.com/app/?pKey=28298249769864049&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
@@ -19,3 +20,4 @@ off on their own.
 | [Restaurant](https://www.openstreetmap.org/node/14474320372) `node/14474320372` | Mapillary photo not near the sign | Mapillary photo [28389693333990928](https://www.mapillary.com/app/?pKey=28389693333990928&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
 | [The Pasada MOTEL](https://www.openstreetmap.org/node/14483007523) `node/14483007523` | Mapillary photo not near the sign | Mapillary photo [27879392491738766](https://www.mapillary.com/app/?pKey=27879392491738766&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
 | [Neon sign](https://www.openstreetmap.org/node/14488344720) `node/14488344720` | Mapillary photo not near the sign | Mapillary photo [27913221534976433](https://www.mapillary.com/app/?pKey=27913221534976433&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
+| [LOS ANGELES](https://www.openstreetmap.org/node/14493471174) `node/14493471174` | Mapillary photo not near the sign | Mapillary photo [37037835605863915](https://www.mapillary.com/app/?pKey=37037835605863915&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
