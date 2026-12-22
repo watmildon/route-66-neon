@@ -5,7 +5,7 @@ Each one says what the map does about it until it's fixed in OSM. This file
 is rewritten by every run of `scripts/fetch-signs.mjs`, so fixed issues drop
 off on their own.
 
-12 issues:
+13 issues:
 
 | Sign | Kind | Problem |
 |---|---|---|
@@ -21,3 +21,4 @@ off on their own.
 | [The Pasada MOTEL](https://www.openstreetmap.org/node/14483007523) `node/14483007523` | Mapillary photo not near the sign | Mapillary photo [27879392491738766](https://www.mapillary.com/app/?pKey=27879392491738766&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
 | [Neon sign](https://www.openstreetmap.org/node/14488344720) `node/14488344720` | Mapillary photo not near the sign | Mapillary photo [27913221534976433](https://www.mapillary.com/app/?pKey=27913221534976433&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
 | [LOS ANGELES](https://www.openstreetmap.org/node/14493471174) `node/14493471174` | Mapillary photo not near the sign | Mapillary photo [37037835605863915](https://www.mapillary.com/app/?pKey=37037835605863915&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
+| [LAEMMLE ROYAL](https://www.openstreetmap.org/node/14510807580) `node/14510807580` | Mapillary photo not near the sign | Mapillary photo [27587781447574023](https://www.mapillary.com/app/?pKey=27587781447574023&focus=photo) isn't in Mapillary's coverage around the sign, so the viewer can't turn toward the sign. Wrong photo id, a photo that was removed, or the sign is in the wrong place? |
